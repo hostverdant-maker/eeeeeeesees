@@ -1,0 +1,27 @@
+name: SoulsSMP
+version: 2.1.0
+main: com.soulssmp.SoulsPlugin
+api-version: '1.21.11'
+commands:
+  withdraw:
+    description: Withdraw Soul Energy as an item
+    usage: /withdraw <amount>
+  friend:
+    description: Manage your Soul Friends (their protection from your Soul)
+    usage: /friend <player> | remove <player> | list
+  souls:
+    description: Browse every Soul
+  soul:
+    description: Show your Soul card and restore a missing Soul item
+  soulstart:
+    description: Start the Soul awakening
+  soulenergy:
+    description: Set, add or remove a player's Soul energy
+  soulsadmin:
+    description: Manage players' Souls
+  soulrecipes:
+    description: Edit Soul Shard recipes
+permissions:
+  soulssmp.admin:
+    description: Use the Souls SMP admin commands
+    default: op

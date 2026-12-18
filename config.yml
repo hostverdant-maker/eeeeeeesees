@@ -1,0 +1,118 @@
+# Souls SMP configuration. Restart the server after editing.
+config-version: 4
+withdraw:
+  cooldown-millis: 3000
+  min-remaining: 1      # a withdrawal can never take the last energy (that would shatter the Soul)
+particles:
+  density: 1.0          # particle count and quality, 0.0 - 2.0
+sounds:
+  volume: 0.8
+  radius: 10
+shards:
+  bonus-percent-each: 1
+  cooldown-reduction-percent: {0: 0, 1: 0.9, 2: 1, 3: 2, 4: 5, 5: 6}
+  drop-on-keep-inventory: false   # no PvP shard drop when keepInventory is on
+  count-assisted-deaths: true  # knock-offs etc. credited to a player count as PvP deaths
+energy:
+  max: 100              # maximum energy given to new players
+  after-restore: 100    # energy when a Soul becomes whole again
+shattered:
+  enabled: true         # Souls shatter only when energy reaches 0
+  max-stage: 5
+  # Each right-clicked Soul Shard restores exactly one stage.
+passives:
+  require: inventory    # inventory = Soul anywhere on you; held = main or off hand only
+awakening:
+  duration-seconds: 7
+  float-height: 3
+  orbit-seconds: 5      # all Souls circle the player
+  select-seconds: 3.5   # one is chosen, the rest vanish
+  orbit-radius: 2.6
+  descent-speed: 0.07   # blocks per tick while floating down
+  invulnerable: true    # no damage while the animation plays
+recipes:
+  enabled: true
+  use-default-when-empty: true
+souls:
+  frost:
+    energy-cost: 0
+    cooldown: 75
+    nova-radius: 6
+    freeze-seconds: 3
+    guard-damage-bonus: 0.02
+    guard-attack-speed: 1.0
+    touch-chance: 0.05
+    touch-duration: 1.5
+    touch-cooldown: 8
+  tuft:
+    energy-cost: 0
+    cooldown: 35
+    dash-ticks: 8
+    mace-damage-reduction: 0.05
+    dash-power: 1.5
+    dash-damage: 0
+    slow-falling-seconds: 2
+    fall-reduction: 1.0    # 1.0 = no fall damage
+    double-jump-power: 0.9   # about a Wind Charge jump (~5 blocks)
+    sprint-speed-bonus: 0.05
+  determination:
+    energy-cost: 0
+    cooldown: 75
+    strike-bonus: 0.10
+    unbroken-duration: 5
+    unbroken-cooldown: 60
+    last-stand-reduction: 0.05
+  speed:
+    energy-cost: 0
+    cooldown: 80
+    duration: 10
+    water-efficiency: 0.03     # tuned to roughly 7% faster in water
+  life:
+    energy-cost: 0
+    cooldown: 90
+    surge-health: 6
+    living-essence-threshold: 12
+    living-essence-seconds: 16
+    natural-recovery-bonus: 0.05
+    bloom-radius: 5
+    bonemeal: true
+    bonemeal-blocks: 8
+  tide:
+    energy-cost: 0
+    cooldown: 85
+    range: 12
+    undertow-damage: 3
+    water-radius: 20
+    attack-speed-bonus: 0.10
+  flame:
+    energy-cost: 0
+    cooldown: 85
+    ember-seconds: 5
+    burning-bonus: 0.03
+    volcanic-bonus: 0.05
+    heat-radius: 6
+    ember-chance: 0.05
+    fireball:
+      damage: 6           # capped at 6 damage points
+      damage-radius: 3.5
+      speed: 1.4
+      crater-radius: 2
+      destroy-blocks: true   # each block is offered to protection plugins first
+  ward:
+    energy-cost: 0
+    cooldown: 90
+    shield-duration: 5
+    shield-reduction: 0.15
+    projectile-reduction: 0.05
+    explosion-reduction: 0.05
+    focus:              # replaces Steadfast
+      radius: 16
+      seconds: 3
+      cooldown: 30
+    dread:               # Darkness on nearby players at low health
+      trigger-percent: 35
+      radius: 22          # clamped to 20-25
+      min-seconds: 5
+      max-seconds: 8
+      amplifier: 255
+      cooldown: 120
